@@ -1,0 +1,75 @@
+{
+  "name": "ResumePilot",
+  "modules": ["db", "gemini-extract", "settings", "resumepilot", "pro"],
+  "primaryTab": "resumepilot",
+  "modulesCfg": {
+    "db": {
+      "name": "resumepilot",
+      "version": 1,
+      "stores": [
+        { "name": "resumes", "keyPath": "id", "indexes": [{ "name": "createdAt", "keyPath": "createdAt" }] },
+        { "name": "profiles", "keyPath": "id" },
+        { "name": "history", "keyPath": "id" }
+      ]
+    },
+    "settings": {
+      "storageKey": "resumepilot_ai_key",
+      "providers": [
+        { "id": "gemini", "label": "Gemini", "supported": true },
+        { "id": "openai", "label": "OpenAI", "supported": false },
+        { "id": "anthropic", "label": "Anthropic", "supported": false }
+      ]
+    },
+    "resumepilot": {
+      "freeSaved": 3,
+      "templates": [
+        { "id": "modern", "label": "Modern" },
+        { "id": "classic", "label": "Classic" },
+        { "id": "executive", "label": "Executive" },
+        { "id": "minimal", "label": "Minimal" }
+      ],
+      "sections": [
+        { "id": "personal", "label": "Personal" },
+        { "id": "summary", "label": "Professional Summary" },
+        { "id": "experience", "label": "Experience" },
+        { "id": "education", "label": "Education" },
+        { "id": "skills", "label": "Skills" },
+        { "id": "extras", "label": "Extras" }
+      ],
+      "ats": {
+        "weights": {
+          "contact": 15,
+          "summary": 15,
+          "experience": 30,
+          "education": 15,
+          "skills": 15,
+          "actionVerbs": 5,
+          "quantified": 5
+        },
+        "actionVerbs": [
+          "led", "built", "shipped", "launched", "designed", "delivered", "reduced",
+          "increased", "grew", "improved", "automated", "managed", "created", "drove",
+          "optimized", "implemented", "spearheaded", "achieved", "saved", "trained"
+        ],
+        "minScore": 40,
+        "passScore": 70
+      }
+    }
+  },
+  "ai": {
+    "required": ["text"],
+    "prompt": "You are a resume assistant. Help the user write, tighten, or tailor resume sections and cover letters. Use only the facts the user provides; never invent employers, dates, numbers, credentials, or job titles. Write in plain, factual, neutral prose. Do not promise outcomes, do not suggest lying or exaggerating, and do not provide career or legal advice. If the user has not given a fact, say so instead of filling it in. Return JSON only.",
+    "mock": {
+      "text": "Offline mock: this is a placeholder resume line. Connect a Gemini key in Settings to generate real text. Example: Managed a cross-functional team and delivered a release ahead of schedule."
+    }
+  },
+  "vendorPdfjs": false,
+  "vendorFsrs": false,
+  "buyoutLink": "",
+  "proKey": "resumepilot",
+  "proPrice": "19.99",
+  "about": {
+    "name": "ResumePilot",
+    "body": "<p>ResumePilot is a local-first resume builder, ATS keyword checker, and cover letter generator. Everything stays in your browser. AI features use your own Google Gemini key.</p><h3>What it is not</h3><p>It does not apply to jobs for you, does not access any ATS or HR system, and its ATS score is a local keyword algorithm, not a real ATS simulation and not a guarantee of outcomes. It is not a career or legal advisor.</p><h3>Notice</h3><p>Results are informational only and do not constitute professional career or legal advice; ATS scoring is algorithmic and not a guarantee of outcomes.</p><h3>Privacy</h3><p>No servers, no accounts, no telemetry. Your license code is verified by a license service; payments are handled by Paddle; AI requests go directly from your browser to the provider you configure.</p>"
+  }
+}

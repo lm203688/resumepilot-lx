@@ -1,0 +1,61 @@
+{
+  "id": "resumepilot",
+  "name": "ResumePilot",
+  "subtitle": "Resume Builder & ATS Checker",
+  "tagline": "AI resume builder, ATS checker, and cover letter generator — local-first, bring your own key.",
+  "category": "Productivity",
+  "platforms": ["PWA", "Microsoft Store"],
+  "price": 19.99,
+  "currency": "USD",
+  "priceModel": "one-time",
+  "theme": "#2563eb",
+  "free": {
+    "label": "Free",
+    "price": 0,
+    "limits": { "savedResumes": 3 },
+    "features": [
+      "4 self-built resume templates with live preview",
+      "Fill the resume form section by section",
+      "Save up to 3 resumes locally",
+      "Export to PDF (browser print) and to JSON / text",
+      "Import from pasted text, .txt, .md, or .json"
+    ]
+  },
+  "pro": {
+    "label": "Pro",
+    "price": 19.99,
+    "features": [
+      "Unlimited saved resumes",
+      "All 4 templates unlocked",
+      "BYOK AI: generate and rewrite resume sections",
+      "ATS keyword score (local algorithm) against a pasted job description",
+      "Job-description tailoring with missing-keyword suggestions",
+      "Full cover-letter generator"
+    ]
+  },
+  "bannedPhrases": [
+    "guaranteed job offer",
+    "certified resume",
+    "licensed career advisor",
+    "guaranteed interview",
+    "guaranteed to pass ATS"
+  ],
+  "disclaimer": "Results are informational only and do not constitute professional career or legal advice; ATS scoring is algorithmic and not a guarantee of outcomes.",
+  "disclaimerPlaces": ["in-app footer + ATS panel", "store description"],
+  "trademark": {
+    "status": "retained, medium risk, trackable",
+    "tracking": ["EMPLOYPILOT 99742407", "HIREPILOT 99187980"],
+    "note": "Always use the full compound word ResumePilot; subtitle is 'Resume Builder & ATS Checker'. Avoid EMPLOY PILOT / HIRE PILOT phrasing."
+  },
+  "privacyDisclosures": {
+    "license": "license code is verified against the shared license Worker",
+    "payments": "processed by Paddle under its own terms",
+    "byok": "AI content goes from your browser to the provider you configure (Google Gemini); this app is not a proxy"
+  },
+  "language": "en",
+  "keywords": [
+    "resume builder", "ATS checker", "ATS keyword", "cover letter generator",
+    "resume template", "job application", "career tool", "local resume",
+    "bring your own key", "private resume", "resume export pdf"
+  ]
+}
