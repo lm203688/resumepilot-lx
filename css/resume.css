@@ -1,0 +1,24 @@
+/* ResumePilot — resume templates + print (Export PDF). */
+.resume-preview { font-family: Georgia, "Times New Roman", serif; color: #111; }
+.rp h1 { font-size: 1.6rem; margin: 0 0 2px; }
+.rp h2 { font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin: 16px 0 8px; }
+.rp-title { font-size: 1rem; color: #444; margin-bottom: 6px; }
+.rp-contact { font-size: 0.82rem; color: #555; }
+.rp-body { margin: 4px 0; font-size: 0.9rem; }
+.rp-item { margin: 8px 0; }
+.rp-item-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+.rp-item-head span { color: #555; font-size: 0.82rem; }
+.rp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-tags span { background: #eef2ff; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; }
+.rp-modern header { border-left: 4px solid var(--accent); padding-left: 12px; }
+.rp-classic header.center { text-align: center; }
+.rp-executive header.split { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.rp-executive header.split .rp-contact { text-align: right; font-size: 0.8rem; }
+.rp-minimal h2 { text-transform: none; border-bottom: none; letter-spacing: 0; }
+
+/* Print: only the preview shows, full page. */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: absolute; left: 0; top: 0; width: 100%; border: none; border-radius: 0; padding: 0; box-shadow: none; }
+}
