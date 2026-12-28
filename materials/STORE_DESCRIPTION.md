@@ -2,7 +2,7 @@
 
 **Resume Builder & ATS Checker**
 
-ResumePilot is a local-first resume builder, ATS keyword checker, and cover letter generator. Everything stays in your browser — no account, no cloud, no telemetry. AI features use your own Google Gemini key sent directly from your browser.
+ResumePilot is a local-first resume builder, ATS keyword checker, and cover letter generator. No servers, no accounts, no telemetry — everything stays in your browser. AI features use your own Google Gemini key sent directly from your browser.
 
 **Free (3 saved resumes)**
 - 4 self-built resume templates with live preview
