@@ -148,14 +148,13 @@ function makeResumePilot(ctx) {
   const FREE_SAVED = cfg.freeSaved == null ? 3 : cfg.freeSaved;
   const atsCfg = cfg.ats || {};
   const db = ctx.db;
-  const pro = ctx.pro;
   const gemini = ctx.gemini;
   const settings = ctx.settings;
 
   const api = {
     templates: () => Object.values(TEMPLATES).map((t) => ({ id: t.id, label: t.label })),
     renderHTML: (data) => (TEMPLATES[data.template] || TEMPLATES.modern).render(data || emptyResume()),
-    isPro: () => Boolean(pro && pro.isPro && pro.isPro()),
+    isPro: () => Boolean(ctx.pro && ctx.pro.isPro && ctx.pro.isPro()),
     freeSaved: FREE_SAVED,
     resumes: () => db.getAll('resumes'),
     getResume: (id) => db.get('resumes', id),
@@ -326,7 +325,7 @@ function renderStudio(el) {
     const box = q('list');
     api.resumes().then((rows) => {
       const sorted = rows.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      box.innerHTML = sorted.length ? '' : '<p class="empty">No resumes yet. Create one with \"New resume\".</p>';
+      box.innerHTML = sorted.length ? '' : '<p class="empty">No resumes yet. Create one with "New resume".</p>';
       sorted.forEach((r) => {
         const item = document.createElement('div');
         item.className = 'item';
